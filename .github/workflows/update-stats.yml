@@ -1,0 +1,17 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    # 每天凌晨3点更新
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  update-readme:
+    name: Update GitHub Profile README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: jamesgeorge007/github-activity-readme@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
